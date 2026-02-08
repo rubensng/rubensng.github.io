@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en-us" dir="ltr"
+   data-wc-theme-default="system"
+   data-hbb-relurl="/">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      <meta name="generator" content="Hugo Blox Kit 0.11.0" />
+      <meta name="author" content="Rubén Sanz" />
+      <style>
+         :root {
+         --color-primary-100: oklch(0.93 0.034 272.788);
+         --color-primary-200: oklch(0.87 0.065 274.039);
+         --color-primary-300: oklch(0.785 0.115 274.713);
+         --color-primary-400: oklch(0.673 0.182 276.935);
+         --color-primary-50: oklch(0.962 0.018 272.314);
+         --color-primary-500: oklch(0.585 0.233 277.117);
+         --color-primary-600: oklch(0.511 0.262 276.966);
+         --color-primary-700: oklch(0.457 0.24 277.023);
+         --color-primary-800: oklch(0.398 0.195 277.366);
+         --color-primary-900: oklch(0.359 0.144 278.697);
+         --color-primary-950: oklch(0.257 0.09 281.288);
+         --color-secondary-100: oklch(0.932 0.032 255.585);
+         --color-secondary-200: oklch(0.882 0.059 254.128);
+         --color-secondary-300: oklch(0.809 0.105 251.813);
+         --color-secondary-400: oklch(0.707 0.165 254.624);
+         --color-secondary-50: oklch(0.97 0.014 254.604);
+         --color-secondary-500: oklch(0.623 0.214 259.815);
+         --color-secondary-600: oklch(0.546 0.245 262.881);
+         --color-secondary-700: oklch(0.488 0.243 264.376);
+         --color-secondary-800: oklch(0.424 0.199 265.638);
+         --color-secondary-900: oklch(0.379 0.146 265.522);
+         --color-secondary-950: oklch(0.282 0.091 267.935);
+
+         --hb-secondary-500-rgb: 128 128 128; 
+         --color-background: #ffffff;
+         --color-foreground: #111827;
+         --color-header-bg: #f1f5f9;
+         --color-header-fg: #0f172a;
+         --color-footer-bg: #f3f4f6;
+         --color-footer-fg: #0f172a;
+         }
+         .dark {
+         --color-primary-100: oklch(0.932 0.032 255.585);
+         --color-primary-200: oklch(0.882 0.059 254.128);
+         --color-primary-300: oklch(0.809 0.105 251.813);
+         --color-primary-400: oklch(0.707 0.165 254.624);
+         --color-primary-50: oklch(0.97 0.014 254.604);
+         --color-primary-500: oklch(0.623 0.214 259.815);
+         --color-primary-600: oklch(0.546 0.245 262.881);
+         --color-primary-700: oklch(0.488 0.243 264.376);
+         --color-primary-800: oklch(0.424 0.199 265.638);
+         --color-primary-900: oklch(0.379 0.146 265.522);
+         --color-primary-950: oklch(0.282 0.091 267.935);
+
+         --hb-primary-500-rgb: 128 128 128; 
+         --color-secondary-100: oklch(0.953 0.051 180.801);
+         --color-secondary-200: oklch(0.91 0.096 180.426);
+         --color-secondary-300: oklch(0.855 0.138 181.071);
+         --color-secondary-400: oklch(0.777 0.152 181.912);
+         --color-secondary-50: oklch(0.984 0.014 180.72);
+         --color-secondary-500: oklch(0.704 0.14 182.503);
+         --color-secondary-600: oklch(0.6 0.118 184.704);
+         --color-secondary-700: oklch(0.511 0.096 186.391);
+         --color-secondary-800: oklch(0.437 0.078 188.216);
+         --color-secondary-900: oklch(0.386 0.063 188.416);
+         --color-secondary-950: oklch(0.277 0.046 192.524);
+
+         --hb-secondary-500-rgb: 128 128 128; 
+         --color-background: #0f172a;
+         --color-foreground: #f8fafc;
+         --color-header-bg: #0f172a;
+         --color-header-fg: #f8fafc;
+         --color-footer-bg: #111827;
+         --color-footer-fg: #e5e7eb;
+         }
+      </style>
+      <link rel="stylesheet" href="/css/_entry.css">
+      <script src="/js/hb-head.min.js"></script>
+      <link rel="icon" type="image/png" href="/media/icon_hu_3c08a0ca42035b2.png" />
+      <link rel="apple-touch-icon" type="image/png" href="/media/icon_hu_37e490f56116280a.png" />
+      <meta property="og:site_name" content="Rubén Sanz Noguerales" />
+      <meta property="og:title" content="MiniBasic Compiler  | Rubén Sanz Noguerales" />
+      <meta property="og:description" content="This project involves the comprehensive development of a compiler for MiniB, a custom-designed imperative language inspired by BASIC syntax. Built using Java and ANTLR for lexical and syntactic analysis, the system processes source code to generate Jasmin assembler code. This approach ensures that MiniB programs are fully executable on any Java Virtual Machine (JVM), covering the entire compilation lifecycle: from tokenization and parsing to effective bytecode generation." />
+      <meta property="og:locale" content="en-us" />
+      <title>MiniBasic Compiler | Rubén Sanz Noguerales</title>
+      <style>
+         :root {
+         --hb-font-size-base: 1rem;
+         --hb-font-size-scale: 1.25;
+         --hb-radius: 0.5rem;
+         --hb-spacing-base: 1rem;
+         --hb-spacing-section: 4rem;
+         }
+         @font-face {
+         font-family: 'Inter var';
+         font-style: normal;
+         font-weight: 100 900;
+         font-display: swap;
+         src: url(/dist/font/Inter.var.woff2) format(woff2);
+         }
+      </style>
+      <script
+         defer
+         src="/js/hugo-blox-en.min.js"
+         integrity=""
+         ></script>
+   </head>
+   <body class="bg-[var(--color-background)] text-[var(--color-foreground)] page-wrapper" id="top">
+      <div id="page-bg"></div>
+      <div class="page-header sticky top-0 z-30">
+                       <header id="site-header" class="header">
+
+        <nav class="navbar px-5 flex justify-start">
+
+          <div class="order-0 h-full">
+            <a class="navbar-brand" href="/" title="Rubén Sanz Noguerales">    
+              Rubén Sanz
+            </a>
+          </div>
+
+          <ul
+            id="nav-menu"
+            class="navbar-nav order-3 hidden lg:flex w-full pb-6 lg:order-1 lg:w-auto lg:space-x-2 lg:pb-0 xl:space-x-8 justify-start
+          ">
+      
+            <li class="nav-item">
+              <a class="nav-link active" href="/">Bio</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link " href="/#section-resume-experience">Experience</a>
+            </li>
+      
+            <li class="nav-item">
+              <a class="nav-link " href="/#projects">Projects</a>
+            </li>      
+          </ul>
+
+          <div class="order-1 ml-auto flex items-center md:order-2 lg:ml-0">
+            <div class="px-3 text-[var(--color-header-fg)] hover:text-primary-500
+              [&.active]:font-bold [&.active]:text-primary-500">
+              <button class="theme-toggle mt-1" accesskey="t" title="appearance">
+                <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="block dark:hidden">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="hidden dark:block">
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <line x1="12" y1="1" x2="12" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="23"></line>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                  <line x1="1" y1="12" x2="3" y2="12"></line>
+                  <line x1="21" y1="12" x2="23" y2="12"></line>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <div class="page-body  my-10">
+         <div class="mx-auto flex max-w-screen-xl">
+            <aside class="hb-sidebar-container max-lg:[transform:translate3d(0,-100%,0)] lg:hidden xl:block">
+               <div class="px-4 pt-4 lg:hidden">
+               </div>
+               <div class="hb-scrollbar lg:h-[calc(100vh-var(--navbar-height))]">
+                  <div class="max-xl:hidden h-0 w-64 shrink-0"></div>
+               </div>
+            </aside>
+            <nav class="hb-toc order-last hidden w-64 shrink-0 xl:block print:hidden px-4" aria-label="table of contents">
+               <div class="hb-scrollbar text-sm [hyphens:auto] sticky top-16 overflow-y-auto pr-4 pt-6 max-h-[calc(100vh-var(--navbar-height)-env(safe-area-inset-bottom))] -mr-4 rtl:-ml-4">
+               </div>
+            </nav>
+            <article class="w-full break-words flex min-h-[calc(100vh-var(--navbar-height))] min-w-0 justify-center pb-8 pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+               <main class="w-full min-w-0 max-w-6xl px-6 pt-4 md:px-12">
+                  <h1 class="mt-2 text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100" data-pagefind-meta="title" data-pagefind-body>
+                     Study and implementation of a trajectory planning system in the CARLA simulator with multimodal environment description
+                  </h1>
+                  <div class="mt-4 mb-16">
+                     <div class="text-gray-500 dark:text-gray-300 text-sm flex items-center flex-wrap gap-y-2"><span class="mr-1">January 19, 2026</span>
+                        <span class="mx-1">&nbsp;•&nbsp;</span>
+                        <span class="mx-1">
+                        1 min read
+                        </span>
+                     </div>
+                     <div class="mt-3">
+                        <div class="">
+                           <a class="hb-attachment-link hb-attachment-link-large" href="https://github.com/invett/TFG.BAL.002.CARLA_RUBEN_GABRIEL/wiki" target="_blank" rel="noopener">
+                              <svg style="height: 1em" class='inline-block' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                 <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/>
+                              </svg>
+                              Site
+                           </a>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="article-header article-container featured-image-wrapper mt-4 mb-16" style="max-width: 720px; max-height: 405px;">
+                     <div style="position: relative">
+                        <img srcset="/projects/trajectory-planning-system/featured_hu_b5ffff14b0102f42.webp 320w, /projects/trajectory-planning-system/featured_hu_8d39221b0491785f.webp 720w"
+                           sizes="(max-width: 480px) 100vw, (max-width: 640px) 90vw, (max-width: 720px) 80vw, 720px"
+                           src="/projects/trajectory-planning-system/featured_hu_b5ffff14b0102f42.webp" 
+                           data-pagefind-meta="image[src]"
+                           width="720" 
+                           height="405" 
+                           alt="" 
+                           class="featured-image"
+                           fetchpriority="high">
+                     </div>
+                  </div>
+                  <div class="prose prose-slate lg:prose-xl dark:prose-invert" style="text-align: justify;" data-pagefind-body>
+                     <span data-pagefind-filter="type" style="display:none;">projects</span>
+                     <!-- Describe the problem, your approach, key results, and links to code/data. -->
+                     <p>This project presents the design and implementation of a system for automatic route generation and testing in urban environments simulated with CARLA, developed in the context of the HUMANAV project. The system aims to enable automated testing by generating routes defined by start and end points and computing feasible trajectories that account for dynamic obstacles not originally included in the map. These obstacles emulate real-world elements that may appear or change over time.</p>
+                     <p>The proposed approach combines trajectory planning with scenario modification and real-time environment perception. Visual information from the simulated vehicle’s cameras is used to validate and adapt planned routes dynamically. In addition, the project explores the translation of computed routes into natural language navigation instructions through the use of multimodal models, such as BLIP2, in combination with large language models.</p>
+                     <p>The system is evaluated using metrics related to path accuracy, robustness in the presence of dynamic obstacles, reasoning latency, and the quality of the generated natural language instructions. The results demonstrate the potential of integrating multimodal perception and language models for enhanced route planning and automated testing in simulated urban navigation scenarios.</p>
+                  </div>
+                  <time class="mt-12 mb-8 block text-xs text-gray-500 ltr:text-right rtl:text-left dark:text-gray-400" datetime="2026-02-08T00:00:00.000Z">
+                  <span>Last updated on</span>
+                  January 19, 2026
+                  </time>
+               </main>
+            </article>
+         </div>
+      </div>
+   </body>
+</html>
